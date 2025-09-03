@@ -1,0 +1,21 @@
+
+@if (plan(); as p) {
+  <div class="mb-6">
+    <h2 class="text-3xl font-bold text-center text-cyan-400">برنامه تمرینی شما</h2>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    @for (day of p.plan; track day.day) {
+      <div class="bg-gray-800 rounded-xl shadow-lg p-6 flex flex-col border border-gray-700 hover:border-cyan-500 transition-all duration-300 transform hover:-translate-y-1">
+        <h3 class="font-bold text-xl mb-4 text-cyan-400 border-b border-gray-600 pb-2">{{ day.day }}</h3>
+        <ul class="space-y-3 text-gray-300 flex-grow">
+          @for (exercise of day.exercises; track exercise.name) {
+            <li class="flex justify-between items-center bg-gray-700/50 p-3 rounded-md">
+              <span class="font-medium">{{ exercise.name }}</span>
+              <span class="text-sm font-mono bg-gray-900 px-2 py-1 rounded">{{ exercise.sets }}x{{ exercise.reps }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
+}
